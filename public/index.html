@@ -1,9 +1,9 @@
 ﻿<!doctype html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cosmetics CRM</title>
+  <title>CRM косметики</title>
   <style>
     :root {
       --bg: #f4efe7;
@@ -35,11 +35,9 @@
     .lead { max-width: 700px; color: var(--muted); font-size: 18px; line-height: 1.5; margin: 0 0 18px; }
     .sub { margin: 0 0 14px; color: var(--muted); font-size: 14px; line-height: 1.45; }
     .chips, .toolbar .actions, .panel-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-    .chip { border-radius: 999px; padding: 10px 14px; background: var(--soft); color: var(--ink); font-size: 14px; }
     .chip-nav { border: 0; border-radius: 999px; padding: 10px 14px; background: var(--soft); color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
     .chip-nav:hover { transform: translateY(-1px); box-shadow: 0 10px 18px rgba(30, 42, 57, 0.08); background: #ecdcc4; }
     .chip-nav:focus-visible { outline: 3px solid rgba(20,108,120,.18); outline-offset: 2px; }
-    .section-anchor { scroll-margin-top: 24px; }
     .field { display: grid; gap: 6px; margin-bottom: 12px; }
     .field.two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .field.three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -67,9 +65,9 @@
     th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #eee6da; vertical-align: top; font-size: 14px; }
     th { background: #fcf7ef; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-size: 11px; }
     .badge { display: inline-flex; align-items: center; border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 700; background: #e9f5f6; color: var(--accent); }
-    .badge.warn { background: #fff0e2; color: #a85e1e; }
     .empty { padding: 18px; color: var(--muted); font-size: 14px; }
     .hidden { display: none !important; }
+    .section-anchor { scroll-margin-top: 24px; }
     @media (max-width: 1280px) { .forms-grid, .data-grid, .hero { grid-template-columns: 1fr; } .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 700px) { .shell { padding: 16px; } .stats, .forms-grid, .data-grid { grid-template-columns: 1fr; } .field.two, .field.three { grid-template-columns: 1fr; } .toolbar { flex-direction: column; align-items: stretch; } button { width: 100%; } }
   </style>
@@ -78,89 +76,96 @@
   <div class="shell">
     <section class="hero">
       <div class="hero-card">
-        <h1>Cosmetics CRM</h1>
-        <p class="lead">Sign in and manage clients, products, and orders from one browser page.</p>
+        <h1>CRM косметики</h1>
+        <p class="lead">Управляйте клиентами, товарами и заказами из одной удобной страницы в браузере.</p>
         <div class="chips">
-          <button class="chip-nav" type="button" data-target="clientsSection">Clients</button>
-          <button class="chip-nav" type="button" data-target="productsSection">Products</button>
-          <button class="chip-nav" type="button" data-target="ordersSection">Orders</button>
-          <button class="chip-nav" type="button" data-target="dashboard">Live MariaDB data</button>
+          <button class="chip-nav" type="button" data-target="clientsSection">Клиенты</button>
+          <button class="chip-nav" type="button" data-target="productsSection">Товары</button>
+          <button class="chip-nav" type="button" data-target="ordersSection">Заказы</button>
+          <button class="chip-nav" type="button" data-target="dashboard">Живые данные MariaDB</button>
         </div>
       </div>
       <div class="hero-card" id="loginCard">
-        <h2>Sign In</h2>
-        <p class="sub">Use the default administrator account or any manager account from your CRM.</p>
+        <h2>Вход</h2>
+        <p class="sub">Войдите под администратором или менеджером, чтобы открыть рабочую панель CRM.</p>
         <form id="loginForm">
-          <div class="field"><label for="login">Login</label><input id="login" name="login" value="admin" autocomplete="username"></div>
-          <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" value="admin123" autocomplete="current-password"></div>
-          <button id="loginButton" type="submit">Open Dashboard</button>
+          <div class="field"><label for="login">Логин</label><input id="login" name="login" value="admin" autocomplete="username"></div>
+          <div class="field"><label for="password">Пароль</label><input id="password" name="password" type="password" value="admin123" autocomplete="current-password"></div>
+          <button id="loginButton" type="submit">Открыть панель</button>
         </form>
         <div id="loginStatus" class="status"></div>
       </div>
     </section>
     <section id="dashboard" class="dashboard">
       <div class="toolbar">
-        <div><h2 style="margin:0">Overview</h2><p id="sessionLine" class="sub" style="margin:6px 0 0">Connected and ready.</p></div>
-        <div class="actions"><button class="secondary" id="refreshButton" type="button">Refresh</button><button id="logoutButton" type="button">Log Out</button></div>
+        <div><h2 style="margin:0">Обзор</h2><p id="sessionLine" class="sub" style="margin:6px 0 0">Подключение установлено.</p></div>
+        <div class="actions"><button class="secondary" id="refreshButton" type="button">Обновить</button><button id="logoutButton" type="button">Выйти</button></div>
       </div>
       <div class="stats">
-        <article class="stat"><div class="kicker">Clients</div><div class="value" id="clientsCount">0</div></article>
-        <article class="stat"><div class="kicker">Products</div><div class="value" id="productsCount">0</div></article>
-        <article class="stat"><div class="kicker">Orders</div><div class="value" id="ordersCount">0</div></article>
-        <article class="stat"><div class="kicker">Revenue</div><div class="value" id="revenueTotal">0</div></article>
+        <article class="stat"><div class="kicker">Клиенты</div><div class="value" id="clientsCount">0</div></article>
+        <article class="stat"><div class="kicker">Товары</div><div class="value" id="productsCount">0</div></article>
+        <article class="stat"><div class="kicker">Заказы</div><div class="value" id="ordersCount">0</div></article>
+        <article class="stat"><div class="kicker">Сумма</div><div class="value" id="revenueTotal">0</div></article>
       </div>
       <div class="forms-grid">
         <article class="panel">
-          <h3>Create Client</h3><p class="sub">Add a client directly from the browser panel.</p>
+          <h3>Новый клиент</h3><p class="sub">Добавьте клиента прямо из панели управления.</p>
           <form id="clientForm">
-            <div class="field"><label for="clientFullName">Full Name</label><input id="clientFullName" name="fullName" required></div>
-            <div class="field two"><div><label for="clientPhone">Phone</label><input id="clientPhone" name="phone" required></div><div><label for="clientDiscount">Personal Discount %</label><input id="clientDiscount" name="personalDiscountPercent" type="number" min="0" step="0.01" value="0"></div></div>
-            <div class="field"><label for="clientAddress">Address</label><input id="clientAddress" name="address"></div>
-            <div class="field"><label for="clientNote">Note</label><textarea id="clientNote" name="note"></textarea></div>
-            <button id="clientSubmit" type="submit">Create Client</button>
+            <div class="field"><label for="clientFullName">ФИО</label><input id="clientFullName" name="fullName" required></div>
+            <div class="field two"><div><label for="clientPhone">Телефон</label><input id="clientPhone" name="phone" required></div><div><label for="clientDiscount">Персональная скидка %</label><input id="clientDiscount" name="personalDiscountPercent" type="number" min="0" step="0.01" value="0"></div></div>
+            <div class="field"><label for="clientAddress">Адрес</label><input id="clientAddress" name="address"></div>
+            <div class="field"><label for="clientNote">Примечание</label><textarea id="clientNote" name="note"></textarea></div>
+            <button id="clientSubmit" type="submit">Создать клиента</button>
           </form>
           <div id="clientStatus" class="status"></div>
         </article>
         <article class="panel">
-          <h3>Create Product</h3><p class="sub">Add a product with price, stock, and category links.</p>
+          <h3>Новый товар</h3><p class="sub">Добавьте товар с ценой, остатком и категориями.</p>
           <form id="productForm">
-            <div class="field"><label for="productName">Name</label><input id="productName" name="name" required></div>
-            <div class="field two"><div><label for="productPrice">Price</label><input id="productPrice" name="price" type="number" min="0" step="0.01" required></div><div><label for="productStock">Stock</label><input id="productStock" name="stockQuantity" type="number" step="1" value="0"></div></div>
-            <div class="field two"><div><label for="productFragrance">Fragrance</label><input id="productFragrance" name="fragrance"></div><div><label for="productDiscount">Discount %</label><input id="productDiscount" name="discountPercent" type="number" min="0" step="0.01" value="0"></div></div>
-            <div class="field"><label for="productCategories">Categories</label><select id="productCategories" name="categoryIds" multiple></select></div>
-            <div class="field"><label for="productDescription">Description</label><textarea id="productDescription" name="description"></textarea></div>
-            <button id="productSubmit" type="submit">Create Product</button>
+            <div class="field"><label for="productName">Название</label><input id="productName" name="name" required></div>
+            <div class="field two"><div><label for="productPrice">Цена</label><input id="productPrice" name="price" type="number" min="0" step="0.01" required></div><div><label for="productStock">Остаток</label><input id="productStock" name="stockQuantity" type="number" step="1" value="0"></div></div>
+            <div class="field two"><div><label for="productFragrance">Аромат</label><input id="productFragrance" name="fragrance"></div><div><label for="productDiscount">Скидка %</label><input id="productDiscount" name="discountPercent" type="number" min="0" step="0.01" value="0"></div></div>
+            <div class="field"><label for="productCategories">Категории</label><select id="productCategories" name="categoryIds" multiple></select></div>
+            <div class="field"><label for="productDescription">Описание</label><textarea id="productDescription" name="description"></textarea></div>
+            <button id="productSubmit" type="submit">Создать товар</button>
           </form>
           <div id="productStatus" class="status"></div>
         </article>
         <article class="panel">
-          <h3>Create Order</h3><p class="sub">Pick a client, product, delivery method, and payment method.</p>
+          <h3>Новый заказ</h3><p class="sub">Выберите клиента, товар, доставку и способ оплаты.</p>
           <form id="orderForm">
-            <div class="field"><label for="orderClient">Client</label><select id="orderClient" name="clientId" required></select></div>
-            <div class="field"><label for="orderProduct">Product</label><select id="orderProduct" name="productId" required></select></div>
-            <div class="field three"><div><label for="orderQuantity">Qty</label><input id="orderQuantity" name="quantity" type="number" min="1" step="1" value="1"></div><div><label for="orderDelivery">Delivery</label><select id="orderDelivery" name="deliveryMethodId" required></select></div><div><label for="orderPayment">Payment</label><select id="orderPayment" name="paymentMethodId" required></select></div></div>
-            <div class="field"><label for="orderAddress">Delivery Address</label><input id="orderAddress" name="deliveryAddress"></div>
-            <div class="field"><label for="orderNote">Order Note</label><textarea id="orderNote" name="note"></textarea></div>
-            <button id="orderSubmit" type="submit">Create Order</button>
+            <div class="field"><label for="orderClient">Клиент</label><select id="orderClient" name="clientId" required></select></div>
+            <div class="field"><label for="orderProduct">Товар</label><select id="orderProduct" name="productId" required></select></div>
+            <div class="field three"><div><label for="orderQuantity">Кол-во</label><input id="orderQuantity" name="quantity" type="number" min="1" step="1" value="1"></div><div><label for="orderDelivery">Доставка</label><select id="orderDelivery" name="deliveryMethodId" required></select></div><div><label for="orderPayment">Оплата</label><select id="orderPayment" name="paymentMethodId" required></select></div></div>
+            <div class="field"><label for="orderAddress">Адрес доставки</label><input id="orderAddress" name="deliveryAddress"></div>
+            <div class="field"><label for="orderNote">Примечание к заказу</label><textarea id="orderNote" name="note"></textarea></div>
+            <button id="orderSubmit" type="submit">Создать заказ</button>
           </form>
           <div id="orderStatus" class="status"></div>
         </article>
         <article class="panel">
-          <h3>Order Controls</h3><p class="sub">Filter orders by status and change status inline.</p>
-          <div class="field"><label for="orderStatusFilter">Filter By Status</label><select id="orderStatusFilter"><option value="ALL">All statuses</option><option value="ACCEPTED">Accepted</option><option value="ASSEMBLED">Assembled</option><option value="IN_TRANSIT">In Transit</option><option value="DELIVERED">Delivered</option><option value="PAID">Paid</option><option value="RETURNED">Returned</option></select></div>
-          <div class="panel-actions"><button class="ghost" id="clearFilterButton" type="button">Clear Filter</button></div>
-          <div id="ordersStatus" class="status">Pick a status filter or update an order from the table below.</div>
+          <h3>Управление заказами</h3><p class="sub">Фильтруйте заказы по статусу и отслеживайте текущую работу.</p>
+          <div class="field"><label for="orderStatusFilter">Фильтр по статусу</label><select id="orderStatusFilter"><option value="ALL">Все статусы</option><option value="ACCEPTED">Принят</option><option value="ASSEMBLED">Собран</option><option value="IN_TRANSIT">В пути</option><option value="DELIVERED">Доставлен</option><option value="PAID">Оплачен</option><option value="RETURNED">Возврат</option></select></div>
+          <div class="panel-actions"><button class="ghost" id="clearFilterButton" type="button">Сбросить фильтр</button></div>
+          <div id="ordersStatus" class="status">Выберите статус, чтобы быстро отфильтровать заказы.</div>
         </article>
       </div>
       <div class="data-grid">
-        <article class="panel section-anchor" id="clientsSection"><h2>Clients</h2><p class="sub">View and manage clients.</p><div id="clientsTable" class="table-wrap"></div></article>
-        <article class="panel section-anchor" id="productsSection"><h2>Products</h2><p class="sub">View and manage products.</p><div id="productsTable" class="table-wrap"></div></article>
-        <article class="panel section-anchor" id="ordersSection"><h2>Orders</h2><p class="sub">View orders and update statuses.</p><div id="ordersTable" class="table-wrap"></div></article>
+        <article class="panel section-anchor" id="clientsSection"><h2>Клиенты</h2><p class="sub">Список клиентов и основные данные по ним.</p><div id="clientsTable" class="table-wrap"></div></article>
+        <article class="panel section-anchor" id="productsSection"><h2>Товары</h2><p class="sub">Ассортимент, цены, остатки и категории.</p><div id="productsTable" class="table-wrap"></div></article>
+        <article class="panel section-anchor" id="ordersSection"><h2>Заказы</h2><p class="sub">Все заказы с доставкой, оплатой и суммой.</p><div id="ordersTable" class="table-wrap"></div></article>
       </div>
     </section>
   </div>
   <script>
-    const ORDER_STATUSES = ['ACCEPTED','ASSEMBLED','IN_TRANSIT','DELIVERED','PAID','RETURNED'];
+    const STATUS_LABELS = {
+      ACCEPTED: 'Принят',
+      ASSEMBLED: 'Собран',
+      IN_TRANSIT: 'В пути',
+      DELIVERED: 'Доставлен',
+      PAID: 'Оплачен',
+      RETURNED: 'Возврат'
+    };
     const state = { token: localStorage.getItem('crm_token') || '', user: JSON.parse(localStorage.getItem('crm_user') || 'null'), orderFilter: 'ALL', data: { clients: [], products: [], orders: [], categories: [], deliveryMethods: [], paymentMethods: [] } };
     const byId = (id) => document.getElementById(id);
     const loginCard = byId('loginCard');
@@ -182,33 +187,31 @@
     const orderStatus = byId('orderStatus');
     const orderStatusFilter = byId('orderStatusFilter');
     const clearFilterButton = byId('clearFilterButton');
-    const ordersStatus = byId('ordersStatus');
     const chipNavButtons = Array.from(document.querySelectorAll('[data-target]'));
     function setStatus(node, text, kind = '') { node.textContent = text || ''; node.className = `status${kind ? ` ${kind}` : ''}`; }
     function scrollToTarget(targetId) { const target = byId(targetId); if (!target) return; target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-    function handleChipNavigation(targetId) { if (dashboard.classList.contains('active')) { scrollToTarget(targetId); return; } const loginInput = byId('login'); if (loginInput) { loginInput.focus(); } setStatus(loginStatus, 'Sign in first to open the dashboard sections.'); }
-    function money(value) { return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(Number(value || 0)); }
+    function handleChipNavigation(targetId) { if (dashboard.classList.contains('active')) { scrollToTarget(targetId); return; } const loginInput = byId('login'); if (loginInput) loginInput.focus(); setStatus(loginStatus, 'Сначала войдите в систему, чтобы открыть разделы CRM.'); }
+    function money(value) { return new Intl.NumberFormat('ru-BY', { style: 'currency', currency: 'BYN' }).format(Number(value || 0)); }
     function escapeHtml(value) { return String(value ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;'); }
+    function formatRole(role) { return role === 'ADMIN' ? 'Администратор' : role === 'MANAGER' ? 'Менеджер' : role; }
     async function api(path, options = {}) { const headers = { ...(options.headers || {}) }; if (state.token) headers.Authorization = `Bearer ${state.token}`; if (options.body && !headers['Content-Type']) headers['Content-Type'] = 'application/json'; const response = await fetch(path, { ...options, headers }); if (!response.ok) { let message = response.statusText; try { const body = await response.json(); message = body.error || message; } catch {} throw new Error(message); } if (response.status === 204) return null; return response.json(); }
     function renderSelectOptions(id, rows, labelGetter) { byId(id).innerHTML = rows.map((row) => `<option value="${row.id}">${escapeHtml(labelGetter(row))}</option>`).join(''); }
     function renderTable(containerId, columns, rows, emptyText) { const container = byId(containerId); if (!rows.length) { container.innerHTML = `<div class="empty">${escapeHtml(emptyText)}</div>`; return; } const head = columns.map((column) => `<th>${escapeHtml(column.label)}</th>`).join(''); const body = rows.map((row) => `<tr>${columns.map((column) => `<td>${column.render(row)}</td>`).join('')}</tr>`).join(''); container.innerHTML = `<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`; }
     function renderLookupOptions() { renderSelectOptions('orderClient', state.data.clients, (row) => `${row.fullName} (${row.phone})`); renderSelectOptions('orderProduct', state.data.products, (row) => `${row.name} | ${money(row.price)}`); renderSelectOptions('orderDelivery', state.data.deliveryMethods, (row) => row.name); renderSelectOptions('orderPayment', state.data.paymentMethods, (row) => row.name); byId('productCategories').innerHTML = state.data.categories.map((category) => `<option value="${category.id}">${escapeHtml(category.name)}</option>`).join(''); }
-    function renderClients() { renderTable('clientsTable', [{ label: 'Client', render: (row) => `<strong>${escapeHtml(row.fullName)}</strong><div>${escapeHtml(row.phone)}</div>` }, { label: 'Discount', render: (row) => `${row.personalDiscountPercent}%` }, { label: 'Orders', render: (row) => `${row.totalOrders}` }, { label: 'Address', render: (row) => escapeHtml(row.address || '—') }], state.data.clients, 'No clients found yet.'); }
-    function renderProducts() { renderTable('productsTable', [{ label: 'Product', render: (row) => `<strong>${escapeHtml(row.name)}</strong><div>${escapeHtml(row.fragrance || '')}</div>` }, { label: 'Price', render: (row) => money(row.price) }, { label: 'Stock', render: (row) => `${row.stockQuantity}` }, { label: 'Categories', render: (row) => escapeHtml((row.Categories || []).map((c) => c.name).join(', ') || '—') }], state.data.products, 'No products found yet.'); }
-    function renderOrders() { const rows = state.orderFilter === 'ALL' ? state.data.orders : state.data.orders.filter((order) => order.status === state.orderFilter); renderTable('ordersTable', [{ label: 'Order', render: (row) => `<strong>${escapeHtml(row.orderNumber || '#' + row.id)}</strong><div class="badge">${escapeHtml(row.status)}</div>` }, { label: 'Client', render: (row) => escapeHtml(row.Client?.fullName || '—') }, { label: 'Delivery', render: (row) => escapeHtml(row.DeliveryMethod?.name || '—') }, { label: 'Payment', render: (row) => escapeHtml(row.PaymentMethod?.name || '—') }, { label: 'Amount', render: (row) => money(row.totalAmount) }], rows, 'No orders match the current filter.'); }
-    async function loadDashboard() { setStatus(loginStatus, 'Loading CRM data...', 'ok'); const [clients, products, orders, categories, deliveryMethods, paymentMethods] = await Promise.all([api('/api/clients'), api('/api/products'), api('/api/orders'), api('/api/categories'), api('/api/delivery-methods'), api('/api/payment-methods')]); state.data = { clients, products, orders, categories, deliveryMethods, paymentMethods }; byId('clientsCount').textContent = clients.length; byId('productsCount').textContent = products.length; byId('ordersCount').textContent = orders.length; byId('revenueTotal').textContent = money(orders.reduce((sum, order) => sum + Number(order.totalAmount || 0), 0)); renderLookupOptions(); renderClients(); renderProducts(); renderOrders(); sessionLine.textContent = `Signed in as ${state.user?.login || 'user'} (${state.user?.role || 'role'}).`; dashboard.classList.add('active'); loginCard.classList.add('hidden'); setStatus(loginStatus, 'Dashboard is ready.', 'ok'); }
-    loginForm.addEventListener('submit', async (event) => { event.preventDefault(); loginButton.disabled = true; setStatus(loginStatus, 'Signing in...'); try { const form = new FormData(loginForm); const result = await api('/api/auth/login', { method: 'POST', body: JSON.stringify({ login: String(form.get('login') || ''), password: String(form.get('password') || '') }) }); state.token = result.token; state.user = result.user; localStorage.setItem('crm_token', state.token); localStorage.setItem('crm_user', JSON.stringify(state.user)); await loadDashboard(); } catch (error) { setStatus(loginStatus, error.message || 'Login failed.', 'error'); } finally { loginButton.disabled = false; } });
-    refreshButton.addEventListener('click', async () => { refreshButton.disabled = true; try { await loadDashboard(); } catch (error) { setStatus(loginStatus, error.message || 'Refresh failed.', 'error'); } finally { refreshButton.disabled = false; } });
-    logoutButton.addEventListener('click', () => { localStorage.removeItem('crm_token'); localStorage.removeItem('crm_user'); state.token = ''; state.user = null; dashboard.classList.remove('active'); loginCard.classList.remove('hidden'); setStatus(loginStatus, 'Signed out.'); });
-    clientForm.addEventListener('submit', async (event) => { event.preventDefault(); clientSubmit.disabled = true; setStatus(clientStatus, 'Creating client...'); try { const form = new FormData(clientForm); await api('/api/clients', { method: 'POST', body: JSON.stringify({ fullName: String(form.get('fullName') || ''), phone: String(form.get('phone') || ''), personalDiscountPercent: Number(form.get('personalDiscountPercent') || 0), address: String(form.get('address') || ''), note: String(form.get('note') || '') }) }); clientForm.reset(); byId('clientDiscount').value = '0'; setStatus(clientStatus, 'Client created.', 'ok'); await loadDashboard(); } catch (error) { setStatus(clientStatus, error.message || 'Client creation failed.', 'error'); } finally { clientSubmit.disabled = false; } });
-    productForm.addEventListener('submit', async (event) => { event.preventDefault(); productSubmit.disabled = true; setStatus(productStatus, 'Creating product...'); try { const form = new FormData(productForm); const categoryIds = Array.from(byId('productCategories').selectedOptions).map((option) => Number(option.value)); await api('/api/products', { method: 'POST', body: JSON.stringify({ name: String(form.get('name') || ''), price: Number(form.get('price') || 0), stockQuantity: Number(form.get('stockQuantity') || 0), fragrance: String(form.get('fragrance') || ''), discountPercent: Number(form.get('discountPercent') || 0), description: String(form.get('description') || ''), categoryIds }) }); productForm.reset(); byId('productDiscount').value = '0'; byId('productStock').value = '0'; setStatus(productStatus, 'Product created.', 'ok'); await loadDashboard(); } catch (error) { setStatus(productStatus, error.message || 'Product creation failed.', 'error'); } finally { productSubmit.disabled = false; } });
-    orderForm.addEventListener('submit', async (event) => { event.preventDefault(); orderSubmit.disabled = true; setStatus(orderStatus, 'Creating order...'); try { const form = new FormData(orderForm); await api('/api/orders', { method: 'POST', body: JSON.stringify({ clientId: Number(form.get('clientId')), deliveryMethodId: Number(form.get('deliveryMethodId')), paymentMethodId: Number(form.get('paymentMethodId')), deliveryAddress: String(form.get('deliveryAddress') || ''), note: String(form.get('note') || ''), items: [{ productId: Number(form.get('productId')), quantity: Number(form.get('quantity') || 1) }] }) }); orderForm.reset(); byId('orderQuantity').value = '1'; setStatus(orderStatus, 'Order created.', 'ok'); await loadDashboard(); } catch (error) { setStatus(orderStatus, error.message || 'Order creation failed.', 'error'); } finally { orderSubmit.disabled = false; } });
+    function renderClients() { renderTable('clientsTable', [{ label: 'Клиент', render: (row) => `<strong>${escapeHtml(row.fullName)}</strong><div>${escapeHtml(row.phone)}</div>` }, { label: 'Скидка', render: (row) => `${row.personalDiscountPercent}%` }, { label: 'Заказов', render: (row) => `${row.totalOrders}` }, { label: 'Адрес', render: (row) => escapeHtml(row.address || '—') }], state.data.clients, 'Клиенты пока не добавлены.'); }
+    function renderProducts() { renderTable('productsTable', [{ label: 'Товар', render: (row) => `<strong>${escapeHtml(row.name)}</strong><div>${escapeHtml(row.fragrance || '')}</div>` }, { label: 'Цена', render: (row) => money(row.price) }, { label: 'Остаток', render: (row) => `${row.stockQuantity}` }, { label: 'Категории', render: (row) => escapeHtml((row.Categories || []).map((c) => c.name).join(', ') || '—') }], state.data.products, 'Товары пока не добавлены.'); }
+    function renderOrders() { const rows = state.orderFilter === 'ALL' ? state.data.orders : state.data.orders.filter((order) => order.status === state.orderFilter); renderTable('ordersTable', [{ label: 'Заказ', render: (row) => `<strong>${escapeHtml(row.orderNumber || '#' + row.id)}</strong><div class="badge">${escapeHtml(STATUS_LABELS[row.status] || row.status)}</div>` }, { label: 'Клиент', render: (row) => escapeHtml(row.Client?.fullName || '—') }, { label: 'Доставка', render: (row) => escapeHtml(row.DeliveryMethod?.name || '—') }, { label: 'Оплата', render: (row) => escapeHtml(row.PaymentMethod?.name || '—') }, { label: 'Сумма', render: (row) => money(row.totalAmount) }], rows, 'Нет заказов для выбранного фильтра.'); }
+    async function loadDashboard() { setStatus(loginStatus, 'Загружаю данные CRM...', 'ok'); const [clients, products, orders, categories, deliveryMethods, paymentMethods] = await Promise.all([api('/api/clients'), api('/api/products'), api('/api/orders'), api('/api/categories'), api('/api/delivery-methods'), api('/api/payment-methods')]); state.data = { clients, products, orders, categories, deliveryMethods, paymentMethods }; byId('clientsCount').textContent = clients.length; byId('productsCount').textContent = products.length; byId('ordersCount').textContent = orders.length; byId('revenueTotal').textContent = money(orders.reduce((sum, order) => sum + Number(order.totalAmount || 0), 0)); renderLookupOptions(); renderClients(); renderProducts(); renderOrders(); sessionLine.textContent = `Вы вошли как ${state.user?.login || 'пользователь'} (${formatRole(state.user?.role || 'роль')}).`; dashboard.classList.add('active'); loginCard.classList.add('hidden'); setStatus(loginStatus, 'Панель готова к работе.', 'ok'); }
+    loginForm.addEventListener('submit', async (event) => { event.preventDefault(); loginButton.disabled = true; setStatus(loginStatus, 'Выполняю вход...'); try { const form = new FormData(loginForm); const result = await api('/api/auth/login', { method: 'POST', body: JSON.stringify({ login: String(form.get('login') || ''), password: String(form.get('password') || '') }) }); state.token = result.token; state.user = result.user; localStorage.setItem('crm_token', state.token); localStorage.setItem('crm_user', JSON.stringify(state.user)); await loadDashboard(); } catch (error) { setStatus(loginStatus, error.message || 'Не удалось войти.', 'error'); } finally { loginButton.disabled = false; } });
+    refreshButton.addEventListener('click', async () => { refreshButton.disabled = true; try { await loadDashboard(); } catch (error) { setStatus(loginStatus, error.message || 'Не удалось обновить данные.', 'error'); } finally { refreshButton.disabled = false; } });
+    logoutButton.addEventListener('click', () => { localStorage.removeItem('crm_token'); localStorage.removeItem('crm_user'); state.token = ''; state.user = null; dashboard.classList.remove('active'); loginCard.classList.remove('hidden'); setStatus(loginStatus, 'Вы вышли из системы.'); });
+    clientForm.addEventListener('submit', async (event) => { event.preventDefault(); clientSubmit.disabled = true; setStatus(clientStatus, 'Создаю клиента...'); try { const form = new FormData(clientForm); await api('/api/clients', { method: 'POST', body: JSON.stringify({ fullName: String(form.get('fullName') || ''), phone: String(form.get('phone') || ''), personalDiscountPercent: Number(form.get('personalDiscountPercent') || 0), address: String(form.get('address') || ''), note: String(form.get('note') || '') }) }); clientForm.reset(); byId('clientDiscount').value = '0'; setStatus(clientStatus, 'Клиент создан.', 'ok'); await loadDashboard(); } catch (error) { setStatus(clientStatus, error.message || 'Не удалось создать клиента.', 'error'); } finally { clientSubmit.disabled = false; } });
+    productForm.addEventListener('submit', async (event) => { event.preventDefault(); productSubmit.disabled = true; setStatus(productStatus, 'Создаю товар...'); try { const form = new FormData(productForm); const categoryIds = Array.from(byId('productCategories').selectedOptions).map((option) => Number(option.value)); await api('/api/products', { method: 'POST', body: JSON.stringify({ name: String(form.get('name') || ''), price: Number(form.get('price') || 0), stockQuantity: Number(form.get('stockQuantity') || 0), fragrance: String(form.get('fragrance') || ''), discountPercent: Number(form.get('discountPercent') || 0), description: String(form.get('description') || ''), categoryIds }) }); productForm.reset(); byId('productDiscount').value = '0'; byId('productStock').value = '0'; setStatus(productStatus, 'Товар создан.', 'ok'); await loadDashboard(); } catch (error) { setStatus(productStatus, error.message || 'Не удалось создать товар.', 'error'); } finally { productSubmit.disabled = false; } });
+    orderForm.addEventListener('submit', async (event) => { event.preventDefault(); orderSubmit.disabled = true; setStatus(orderStatus, 'Создаю заказ...'); try { const form = new FormData(orderForm); await api('/api/orders', { method: 'POST', body: JSON.stringify({ clientId: Number(form.get('clientId')), deliveryMethodId: Number(form.get('deliveryMethodId')), paymentMethodId: Number(form.get('paymentMethodId')), deliveryAddress: String(form.get('deliveryAddress') || ''), note: String(form.get('note') || ''), items: [{ productId: Number(form.get('productId')), quantity: Number(form.get('quantity') || 1) }] }) }); orderForm.reset(); byId('orderQuantity').value = '1'; setStatus(orderStatus, 'Заказ создан.', 'ok'); await loadDashboard(); } catch (error) { setStatus(orderStatus, error.message || 'Не удалось создать заказ.', 'error'); } finally { orderSubmit.disabled = false; } });
     orderStatusFilter.addEventListener('change', () => { state.orderFilter = orderStatusFilter.value; renderOrders(); });
     clearFilterButton.addEventListener('click', () => { state.orderFilter = 'ALL'; orderStatusFilter.value = 'ALL'; renderOrders(); });
-    chipNavButtons.forEach((button) => {
-      button.addEventListener('click', () => handleChipNavigation(button.dataset.target));
-    });
-    if (state.token) { loadDashboard().catch((error) => { localStorage.removeItem('crm_token'); localStorage.removeItem('crm_user'); state.token = ''; state.user = null; setStatus(loginStatus, error.message || 'Session expired.', 'error'); }); }
+    chipNavButtons.forEach((button) => { button.addEventListener('click', () => handleChipNavigation(button.dataset.target)); });
+    if (state.token) { loadDashboard().catch((error) => { localStorage.removeItem('crm_token'); localStorage.removeItem('crm_user'); state.token = ''; state.user = null; setStatus(loginStatus, error.message || 'Сессия истекла.', 'error'); }); }
   </script>
 </body>
 </html>
