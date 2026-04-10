@@ -1,0 +1,44 @@
+﻿version: '3.9'
+services:
+  db:
+    image: mariadb:11.4
+    container_name: cosmetics-crm-db
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: cosmetics_crm
+      MARIADB_USER: crm_user
+      MARIADB_PASSWORD: crm_password
+      MARIADB_ROOT_PASSWORD: root_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    container_name: cosmetics-crm-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORT: 3000
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: cosmetics_crm
+      DB_USER: crm_user
+      DB_PASSWORD: crm_password
+      JWT_SECRET: super_secret_key
+      ADMIN_LOGIN: admin
+      ADMIN_PASSWORD: admin123
+      DB_SYNC_ON_START: "true"
+    ports:
+      - "3000:3000"
+
+volumes:
+  mariadb_data:

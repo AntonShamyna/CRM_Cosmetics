@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cosmetics CRM Demo</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;background:#f6f7fb;color:#1f2937;margin:0;padding:24px}
+h1{margin-top:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}.card{background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 8px 24px rgba(0,0,0,.08)}.meta{color:#6b7280;font-size:14px;margin-bottom:12px}.ok{color:#0f766e;font-weight:600}pre{white-space:pre-wrap;word-break:break-word;font-size:13px;background:#f3f4f6;padding:12px;border-radius:12px}
+</style>
+</head>
+<body>
+<h1>Cosmetics CRM Demo</h1>
+<div class="meta">API: http://127.0.0.1:3000/api</div>
+<div class="meta ok">Live demo data loaded from the running CRM API.</div>
+<div class="grid">
+<div class="card"><h2>Clients</h2><pre>{
+    &quot;value&quot;:  [
+                  {
+                      &quot;id&quot;:  1,
+                      &quot;fullName&quot;:  &quot;Demo Client 20260409234707&quot;,
+                      &quot;phone&quot;:  &quot;375294502576&quot;,
+                      &quot;orderHistory&quot;:  [
+
+                                       ],
+                      &quot;totalOrders&quot;:  0,
+                      &quot;isBlacklisted&quot;:  false,
+                      &quot;personalDiscountPercent&quot;:  3,
+                      &quot;note&quot;:  &quot;Created automatically for preview&quot;,
+                      &quot;address&quot;:  &quot;Minsk, Demo street 1&quot;,
+                      &quot;createdAt&quot;:  &quot;2026-04-09T20:47:07.000Z&quot;,
+                      &quot;updatedAt&quot;:  &quot;2026-04-09T20:47:07.000Z&quot;,
+                      &quot;preferredDeliveryMethodId&quot;:  null
+                  },
+                  {
+                      &quot;id&quot;:  2,
+                      &quot;fullName&quot;:  &quot;Demo Client 20260409234819&quot;,
+                      &quot;phone&quot;:  &quot;375296733842&quot;,
+                      &quot;orderHistory&quot;:  [
+
+                                       ],
+                      &quot;totalOrders&quot;:  0,
+                      &quot;isBlacklisted&quot;:  false,
+                      &quot;personalDiscountPercent&quot;:  3,
+                      &quot;note&quot;:  &quot;Created automatically for preview&quot;,
+                      &quot;address&quot;:  &quot;Minsk, Demo street 1&quot;,
+                      &quot;createdAt&quot;:  &quot;2026-04-09T20:48:19.000Z&quot;,
+                      &quot;updatedAt&quot;:  &quot;2026-04-09T20:48:19.000Z&quot;,
+                      &quot;preferredDeliveryMethodId&quot;:  null
+                  },
+                  {
+                      &quot;id&quot;:  3,
+                      &quot;fullName&quot;:  &quot;Demo Client 20260409234945&quot;,
+                      &quot;phone&quot;:  &quot;375299292264&quot;,
+                      &quot;orderHistory&quot;:  [
+
+                                       ],
+                      &quot;totalOrders&quot;:  0,
+                      &quot;isBlacklisted&quot;:  false,
+                      &quot;personalDiscountPercent&quot;:  3,
+                      &quot;note&quot;:  &quot;Created automatically for preview&quot;,
+                      &quot;address&quot;:  &quot;Minsk, Demo street 1&quot;,
+                      &quot;createdAt&quot;:  &quot;2026-04-09T20:49:45.000Z&quot;,
+                      &quot;updatedAt&quot;:  &quot;2026-04-09T20:49:45.000Z&quot;,
+                      &quot;preferredDeliveryMethodId&quot;:  null
+                  },
+                  {
+                      &quot;id&quot;:  4,
+                      &quot;fullName&quot;:  &quot;Demo Client 20260409235042&quot;,
+                      &quot;phone&quot;:  &quot;375293106066&quot;,
+                      &quot;orderHistory&quot;:  [
+
+                                       ],
+                      &quot;totalOrders&quot;:  0,
+                      &quot;isBlacklisted&quot;:  false,
+                      &quot;personalDiscountPercent&quot;:  3,
+                      &quot;note&quot;:  &quot;Created automatically for preview&quot;,
+                      &quot;address&quot;:  &quot;Minsk, Demo street 1&quot;,
+                      &quot;createdAt&quot;:  &quot;2026-04-09T20:50:42.000Z&quot;,
+                      &quot;updatedAt&quot;:  &quot;2026-04-09T20:50:42.000Z&quot;,
+                      &quot;preferredDeliveryMethodId&quot;:  null
+                  },
+                  {
+                      &quot;id&quot;:  5,
+                      &quot;fullName&quot;:  &quot;Demo Client 20260409235222&quot;,
+                      &quot;phone&quot;:  &quot;375294023377&quot;,
+                      &quot;orderHistory&quot;:  [
+
+                                       ],
+                      &quot;totalOrders&quot;:  0,
+                      &quot;isBlacklisted&quot;:  false,
+                      &quot;personalDiscountPercent&quot;:  3,
+                      &quot;note&quot;:  &quot;Created automatically for preview&quot;,
+                      &quot;address&quot;:  &quot;Minsk, Demo street 1&quot;,
+                      &quot;createdAt&quot;:  &quot;2026-04-09T20:52:22.000Z&quot;,
+                      &quot;updatedAt&quot;:  &quot;2026-04-09T20:52:22.000Z&quot;,
+                      &quot;preferredDeliveryMethodId&quot;:  null
+                  }
+              ],
+    &quot;Count&quot;:  5
+}</pre></div>
+<div class="card"><h2>Products</h2><pre>{
+    &quot;value&quot;:  [
+                  {
+                      &quot;id&quot;:  1,
+                      &quot;name&quot;:  &quot;Demo Product 20260409234707&quot;,
+                      &quot;volume&quot;:  &quot;50 ml&quot;,
+                      &quot;weight&quot;:  &quot;120 g&quot;,
+                      &quot;fragrance&quot;:  &quot;Vanilla&quot;,
+                      &quot;price&quot;:  49.99,
+                      &quot;discountPercent&quot;:  5,
+                      &quot;imageUrl&quot;:  &quot;&quot;,
+                      &quot;purchaseCount&quot;:  0,
+                      &quot;description&quot;:  &quot;Demo product created automatically&quot;,
+                      &quot;composition&quot;:  &quot;Water, oils, fragrance&quot;,
+                      &quot;stockQuantity&quot;:  25,
+                      &quot;createdAt&quot;:  &quot;2026-04-09T20:47:07.000Z&quot;,
+                      &quot;updatedAt&quot;:  &quot;2026-04-09T20:47:07.000Z&quot;,
+                      &quot;Categories&quot;:  [
+                                         {
+                                             &quot;id&quot;:  1,
+                                             &quot;name&quot;:  &quot;Demo Category 20260409234707&quot;,
+                                             &quot;createdAt&quot;:  &quot;2026-04-09T20:47:07.000Z&quot;,
+                                             &quot;updatedAt&quot;:  &quot;2026-04-09T20:47:07.000Z&quot;
+                                         }
+                                     ]
+                  },
+                  {
+                      &quot;id&quot;:  2,
+                      &quot;name&quot;:  &quot;Demo Product 20260409234819&quot;,
+                      &quot;volume&quot;:  &quot;50 ml&quot;,
+                      &quot;weight&quot;:  &quot;120 g&quot;,
+                      &quot;fragrance&quot;:  &quot;Vanilla&quot;,
+                      &quot;price&quot;:  49.99,
+                      &quot;discountPercent&quot;:  5,
+                      &quot;imageUrl&quot;:  &quot;&quot;,
+                      &quot;purchaseCount&quot;:  0,
+                      &quot;description&quot;:  &quot;Demo product created automatically&quot;,
+                      &quot;composition&quot;:  &quot;Water, oils, fragrance&quot;,
+                      &quot;stockQuantity&quot;:  23,
+                      &quot;createdAt&quot;:  &quot;2026-04-09T20:48:19.000Z&quot;,
+                      &quot;updatedAt&quot;:  &quot;2026-04-09T20:48:19.000Z&quot;,
+                      &quot;Categories&quot;:  [
+                                         {
+                                             &quot;id&quot;:  2,
+                                             &quot;name&quot;:  &quot;Demo Category 20260409234819&quot;,
+                                             &quot;createdAt&quot;:  &quot;2026-04-09T20:48:19.000Z&quot;,
+                                             &quot;updatedAt&quot;:  &quot;2026-04-09T20:48:19.000Z&quot;
+                                         }
+                                     ]
+                  },
+                  {
+                      &quot;id&quot;:  3,
+                      &quot;name&quot;:  &quot;Demo Product 20260409234945&quot;,
+                      &quot;volume&quot;:  &quot;50 ml&quot;,
+                      &quot;weight&quot;:  &quot;120 g&quot;,
+                      &quot;fragrance&quot;:  &quot;Vanilla&quot;,
+                      &quot;price&quot;:  49.99,
+                      &quot;discountPercent&quot;:  5,
+                      &quot;imageUrl&quot;:  &quot;&quot;,
+                      &quot;purchaseCount&quot;:  0,
+                      &quot;description&quot;:  &quot;Demo product created automatically&quot;,
+                      &quot;composition&quot;:  &quot;Water, oils, fragrance&quot;,
+                      &quot;stockQuantity&quot;:  25,
+                      &quot;createdAt&quot;:  &quot;2026-04-09T20:49:45.000Z&quot;,
+                      &quot;updatedAt&quot;:  &quot;2026-04-09T20:49:45.000Z&quot;,
+                      &quot;Categories&quot;:  [
+                                         {
+                                             &quot;id&quot;:  3,
+                                             &quot;name&quot;:  &quot;Demo Category 20260409234945&quot;,
+                                             &quot;createdAt&quot;:  &quot;2026-04-09T20:49:45.000Z&quot;,
+                                             &quot;updatedAt&quot;:  &quot;2026-04-09T20:49:45.000Z&quot;
+                                         }
+                                     ]
+                  },
+                  {
+                      &quot;id&quot;:  4,
+                      &quot;name&quot;:  &quot;Demo Product 20260409235042&quot;,
+                      &quot;volume&quot;:  &quot;50 ml&quot;,
+                      &quot;weight&quot;:  &quot;120 g&quot;,
+                      &quot;fragrance&quot;:  &quot;Vanilla&quot;,
+                      &quot;price&quot;:  49.99,
+                      &quot;discountPercent&quot;:  5,
+                      &quot;imageUrl&quot;:  &quot;&quot;,
+                      &quot;purchaseCount&quot;:  0,
+                      &quot;description&quot;:  &quot;Demo product created automatically&quot;,
+                      &quot;composition&quot;:  &quot;Water, oils, fragrance&quot;,
+                      &quot;stockQuantity&quot;:  25,
+                      &quot;createdAt&quot;:  &quot;2026-04-09T20:50:42.000Z&quot;,
+                      &quot;updatedAt&quot;:  &quot;2026-04-09T20:50:42.000Z&quot;,
+                      &quot;Categories&quot;:  [
+                                         {
+                                             &quot;id&quot;:  4,
+                                             &quot;name&quot;:  &quot;Demo Category 20260409235042&quot;,
+                                             &quot;createdAt&quot;:  &quot;2026-04-09T20:50:42.000Z&quot;,
+                                             &quot;updatedAt&quot;:  &quot;2026-04-09T20:50:42.000Z&quot;
+                                         }
+                                     ]
+                  },
+                  {
+                      &quot;id&quot;:  5,
+                      &quot;name&quot;:  &quot;Demo Product 20260409235222&quot;,
+                      &quot;volume&quot;:  &quot;50 ml&quot;,
+                      &quot;weight&quot;:  &quot;120 g&quot;,
+                      &quot;fragrance&quot;:  &quot;Vanilla&quot;,
+                      &quot;price&quot;:  49.99,
+                      &quot;discountPercent&quot;:  5,
+                      &quot;imageUrl&quot;:  &quot;&quot;,
+                      &quot;purchaseCount&quot;:  0,
+                      &quot;description&quot;:  &quot;Demo product created automatically&quot;,
+                      &quot;composition&quot;:  &quot;Water, oils, fragrance&quot;,
+                      &quot;stockQuantity&quot;:  23,
+                      &quot;createdAt&quot;:  &quot;2026-04-09T20:52:22.000Z&quot;,
+                      &quot;updatedAt&quot;:  &quot;2026-04-09T20:52:22.000Z&quot;,
+                      &quot;Categories&quot;:  [
+                                         {
+                                             &quot;id&quot;:  5,
+                                             &quot;name&quot;:  &quot;Demo Category 20260409235222&quot;,
+                                             &quot;createdAt&quot;:  &quot;2026-04-09T20:52:22.000Z&quot;,
+                                             &quot;updatedAt&quot;:  &quot;2026-04-09T20:52:22.000Z&quot;
+                                         }
+                                     ]
+                  }
+              ],
+    &quot;Count&quot;:  5
+}</pre></div>
+<div class="card"><h2>Orders</h2><pre>{
+    &quot;value&quot;:  [
+                  {
+                      &quot;id&quot;:  1,
+                      &quot;orderNumber&quot;:  &quot;04-001&quot;,
+                      &quot;deliveryAddress&quot;:  &quot;Minsk, Demo street 1&quot;,
+                      &quot;note&quot;:  &quot;Auto-created preview order&quot;,
+                      &quot;totalAmount&quot;:  91.98,
+                      &quot;status&quot;:  &quot;ACCEPTED&quot;,
+                      &quot;closedAt&quot;:  null,
+                      &quot;createdAt&quot;:  &quot;2026-04-09T20:48:19.000Z&quot;,
+                      &quot;updatedAt&quot;:  &quot;2026-04-09T20:48:19.000Z&quot;,
+                      &quot;ClientId&quot;:  2,
+                      &quot;managerId&quot;:  1,
+                      &quot;DeliveryMethodId&quot;:  null,
+                      &quot;PaymentMethodId&quot;:  null,
+                      &quot;Client&quot;:  {
+                                     &quot;id&quot;:  2,
+                                     &quot;fullName&quot;:  &quot;Demo Client 20260409234819&quot;,
+                                     &quot;phone&quot;:  &quot;375296733842&quot;,
+                                     &quot;orderHistory&quot;:  [
+
+                                                      ],
+                                     &quot;totalOrders&quot;:  0,
+                                     &quot;isBlacklisted&quot;:  false,
+                                     &quot;personalDiscountPercent&quot;:  3,
+                                     &quot;note&quot;:  &quot;Created automatically for preview&quot;,
+                                     &quot;address&quot;:  &quot;Minsk, Demo street 1&quot;,
+                                     &quot;createdAt&quot;:  &quot;2026-04-09T20:48:19.000Z&quot;,
+                                     &quot;updatedAt&quot;:  &quot;2026-04-09T20:48:19.000Z&quot;,
+                                     &quot;preferredDeliveryMethodId&quot;:  null
+                                 },
+                      &quot;DeliveryMethod&quot;:  null,
+                      &quot;PaymentMethod&quot;:  null,
+                      &quot;OrderItems&quot;:  [
+                                         {
+                                             &quot;id&quot;:  1,
+                                             &quot;quantity&quot;:  2,
+                                             &quot;unitPrice&quot;:  49.99,
+                                             &quot;itemDiscountPercent&quot;:  8,
+                                             &quot;finalLineAmount&quot;:  91.98,
+                                             &quot;createdAt&quot;:  &quot;2026-04-09T20:48:19.000Z&quot;,
+                                             &quot;updatedAt&quot;:  &quot;2026-04-09T20:48:19.000Z&quot;,
+                                             &quot;OrderId&quot;:  1,
+                                             &quot;ProductId&quot;:  2,
+                                             &quot;Product&quot;:  {
+                                                             &quot;id&quot;:  2,
+                                                             &quot;name&quot;:  &quot;Demo Product 20260409234819&quot;,
+                                                             &quot;volume&quot;:  &quot;50 ml&quot;,
+                                                             &quot;weight&quot;:  &quot;120 g&quot;,
+                                                             &quot;fragrance&quot;:  &quot;Vanilla&quot;,
+                                                             &quot;price&quot;:  49.99,
+                                                             &quot;discountPercent&quot;:  5,
+                                                             &quot;imageUrl&quot;:  &quot;&quot;,
+                                                             &quot;purchaseCount&quot;:  0,
+                                                             &quot;description&quot;:  &quot;Demo product created automatically&quot;,
+                                                             &quot;composition&quot;:  &quot;Water, oils, fragrance&quot;,
+                                                             &quot;stockQuantity&quot;:  23,
+                                                             &quot;createdAt&quot;:  &quot;2026-04-09T20:48:19.000Z&quot;,
+                                                             &quot;updatedAt&quot;:  &quot;2026-04-09T20:48:19.000Z&quot;
+                                                         }
+                                         }
+                                     ]
+                  },
+                  {
+                      &quot;id&quot;:  2,
+                      &quot;orderNumber&quot;:  &quot;04-002&quot;,
+                      &quot;deliveryAddress&quot;:  &quot;Minsk, Demo street 1&quot;,
+                      &quot;note&quot;:  &quot;Auto-created preview order&quot;,
+                      &quot;totalAmount&quot;:  91.98,
+                      &quot;status&quot;:  &quot;ACCEPTED&quot;,
+                      &quot;closedAt&quot;:  null,
+                      &quot;createdAt&quot;:  &quot;2026-04-09T20:52:22.000Z&quot;,
+                      &quot;updatedAt&quot;:  &quot;2026-04-09T20:52:22.000Z&quot;,
+                      &quot;ClientId&quot;:  5,
+                      &quot;managerId&quot;:  1,
+                      &quot;DeliveryMethodId&quot;:  1,
+                      &quot;PaymentMethodId&quot;:  1,
+                      &quot;Client&quot;:  {
+                                     &quot;id&quot;:  5,
+                                     &quot;fullName&quot;:  &quot;Demo Client 20260409235222&quot;,
+                                     &quot;phone&quot;:  &quot;375294023377&quot;,
+                                     &quot;orderHistory&quot;:  [
+
+                                                      ],
+                                     &quot;totalOrders&quot;:  0,
+                                     &quot;isBlacklisted&quot;:  false,
+                                     &quot;personalDiscountPercent&quot;:  3,
+                                     &quot;note&quot;:  &quot;Created automatically for preview&quot;,
+                                     &quot;address&quot;:  &quot;Minsk, Demo street 1&quot;,
+                                     &quot;createdAt&quot;:  &quot;2026-04-09T20:52:22.000Z&quot;,
+                                     &quot;updatedAt&quot;:  &quot;2026-04-09T20:52:22.000Z&quot;,
+                                     &quot;preferredDeliveryMethodId&quot;:  null
+                                 },
+                      &quot;DeliveryMethod&quot;:  {
+                                             &quot;id&quot;:  1,
+                                             &quot;name&quot;:  &quot;Белпочта&quot;,
+                                             &quot;deliveryCost&quot;:  0,
+                                             &quot;createdAt&quot;:  &quot;2026-04-09T20:42:45.000Z&quot;,
+                                             &quot;updatedAt&quot;:  &quot;2026-04-09T20:42:45.000Z&quot;
+                                         },
+                      &quot;PaymentMethod&quot;:  {
+                                            &quot;id&quot;:  1,
+                                            &quot;name&quot;:  &quot;Наличные средства&quot;,
+                                            &quot;createdAt&quot;:  &quot;2026-04-09T20:42:45.000Z&quot;,
+                                            &quot;updatedAt&quot;:  &quot;2026-04-09T20:42:45.000Z&quot;
+                                        },
+                      &quot;OrderItems&quot;:  [
+                                         {
+                                             &quot;id&quot;:  2,
+                                             &quot;quantity&quot;:  2,
+                                             &quot;unitPrice&quot;:  49.99,
+                                             &quot;itemDiscountPercent&quot;:  8,
+                                             &quot;finalLineAmount&quot;:  91.98,
+                                             &quot;createdAt&quot;:  &quot;2026-04-09T20:52:22.000Z&quot;,
+                                             &quot;updatedAt&quot;:  &quot;2026-04-09T20:52:22.000Z&quot;,
+                                             &quot;OrderId&quot;:  2,
+                                             &quot;ProductId&quot;:  5,
+                                             &quot;Product&quot;:  {
+                                                             &quot;id&quot;:  5,
+                                                             &quot;name&quot;:  &quot;Demo Product 20260409235222&quot;,
+                                                             &quot;volume&quot;:  &quot;50 ml&quot;,
+                                                             &quot;weight&quot;:  &quot;120 g&quot;,
+                                                             &quot;fragrance&quot;:  &quot;Vanilla&quot;,
+                                                             &quot;price&quot;:  49.99,
+                                                             &quot;discountPercent&quot;:  5,
+                                                             &quot;imageUrl&quot;:  &quot;&quot;,
+                                                             &quot;purchaseCount&quot;:  0,
+                                                             &quot;description&quot;:  &quot;Demo product created automatically&quot;,
+                                                             &quot;composition&quot;:  &quot;Water, oils, fragrance&quot;,
+                                                             &quot;stockQuantity&quot;:  23,
+                                                             &quot;createdAt&quot;:  &quot;2026-04-09T20:52:22.000Z&quot;,
+                                                             &quot;updatedAt&quot;:  &quot;2026-04-09T20:52:22.000Z&quot;
+                                                         }
+                                         }
+                                     ]
+                  }
+              ],
+    &quot;Count&quot;:  2
+}</pre></div>
+</div>
+</body>
+</html>
