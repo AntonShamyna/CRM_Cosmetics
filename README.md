@@ -1,95 +1,103 @@
-﻿# Cosmetics CRM
+﻿# CRM для продажи косметики
 
-CRM system for cosmetics sales built with Node.js, Express, Sequelize, and MariaDB.
+Серверная CRM-система для работы с клиентами, товарами, заказами, напоминаниями и аналитикой.
 
-## What is included
-- JWT login for administrator and managers
-- Full CRUD for users, clients, products, categories, payment methods, delivery methods, reminders, and orders
-- Order statuses: `ACCEPTED`, `ASSEMBLED`, `IN_TRANSIT`, `DELIVERED`, `PAID`, `RETURNED`
-- Automatic order number format `MM-XXX`
-- Client discounts and product discounts in order totals
-- Automatic client history, order counters, blacklist updates, and reminders after closing orders
-- Daily and monthly analytics, including payment-method statistics and expected receipts
-- Browser dashboard at [http://127.0.0.1:3000](http://127.0.0.1:3000)
+Технологии:
+- Node.js
+- Express
+- Sequelize
+- MariaDB
 
-## Option 1. Simple Windows setup
-This is the easiest option for another Windows user.
+## Что умеет проект
+- авторизация по JWT для администратора и менеджеров
+- CRUD для пользователей, клиентов, товаров, категорий, способов оплаты, способов доставки, напоминаний и заказов
+- статусы заказа: `ACCEPTED`, `ASSEMBLED`, `IN_TRANSIT`, `DELIVERED`, `PAID`, `RETURNED`
+- автоматическая генерация номера заказа в формате `MM-XXX`
+- расчёт суммы заказа с учётом скидки клиента и скидки товара
+- автоматическое обновление истории заказов клиента, счётчика заказов, blacklist и напоминаний после закрытия заказа
+- дневная и месячная аналитика, включая статистику по способам оплаты и ожидаемые поступления
+- браузерная панель управления на [http://127.0.0.1:3000](http://127.0.0.1:3000)
 
-### Install first
+## Быстрый запуск на Windows
+Это самый простой вариант для локальной работы.
+
+### Что нужно установить
 - Node.js: [https://nodejs.org/](https://nodejs.org/)
 - MariaDB Server: [https://mariadb.org/download/](https://mariadb.org/download/)
 
-### Then do this
-1. Open the project folder.
-2. Run `setup.bat` once.
-3. Open `.env` and set the correct MariaDB password if needed.
-4. Create a MariaDB database named `cosmetics_crm`.
-5. Run `start.bat`.
+### Запуск
+1. Открой папку проекта.
+2. Один раз запусти `setup.bat`.
+3. Проверь файл `.env` и укажи правильный пароль от MariaDB, если нужно.
+4. Создай базу данных `cosmetics_crm`.
+5. Запусти:
+   - `start.bat`, если MariaDB у тебя уже работает как служба
+   - `start-with-db.bat`, если MariaDB нужно поднимать вручную
 
-After startup, open:
-- Dashboard: [http://127.0.0.1:3000](http://127.0.0.1:3000)
+После запуска открой:
+- панель: [http://127.0.0.1:3000](http://127.0.0.1:3000)
 - API: [http://127.0.0.1:3000/api](http://127.0.0.1:3000/api)
 
-Default admin login:
-- login: `admin`
-- password: `admin123`
+Данные администратора по умолчанию:
+- логин: `admin`
+- пароль: `admin123`
 
-## Option 2. Manual local setup
-1. Copy `.env.example` to `.env`.
-2. Fill in the correct database credentials.
-3. Create the MariaDB database:
+## Ручной локальный запуск
+1. Скопируй `.env.example` в `.env`.
+2. Укажи правильные параметры подключения к базе.
+3. Создай базу данных:
    ```sql
    CREATE DATABASE cosmetics_crm;
    ```
-4. Install dependencies:
+4. Установи зависимости:
    ```bash
    npm install
    ```
-5. Sync the database schema and defaults:
+5. Синхронизируй структуру базы и базовые данные:
    ```bash
    npm run db:sync
    ```
-6. Start the server:
+6. Запусти сервер:
    ```bash
    npm run start
    ```
 
-## Option 3. Docker Compose
-This option is convenient when you want to run everything without installing MariaDB manually.
+## Docker Compose
+Этот вариант удобен, если ты хочешь запускать проект через контейнеры.
 
-### Requirements
+### Что нужно
 - Docker Desktop
 
-### Start
+### Запуск
 ```bash
 docker compose up --build
 ```
 
-This starts:
-- MariaDB on `127.0.0.1:3306`
-- CRM app on [http://127.0.0.1:3000](http://127.0.0.1:3000)
+После запуска будут доступны:
+- приложение: [http://127.0.0.1:3000](http://127.0.0.1:3000)
+- база MariaDB: `127.0.0.1:3306`
 
-Docker uses these built-in credentials:
-- DB name: `cosmetics_crm`
-- DB user: `crm_user`
-- DB password: `crm_password`
-- Admin login: `admin`
-- Admin password: `admin123`
+Параметры по умолчанию для Docker:
+- база: `cosmetics_crm`
+- пользователь БД: `crm_user`
+- пароль БД: `crm_password`
+- логин администратора: `admin`
+- пароль администратора: `admin123`
 
-### Stop
+### Остановка
 ```bash
 docker compose down
 ```
 
-### Stop and remove database volume
+### Остановка с удалением тома базы
 ```bash
 docker compose down -v
 ```
 
-## Environment variables
-Example values are already in [.env.example](/D:/Codex/CRM-main/.env.example).
+## Файл .env
+Шаблон находится в [.env.example](/D:/Codex/CRM-main/.env.example).
 
-Main variables:
+Основные переменные:
 - `PORT`
 - `DB_HOST`
 - `DB_PORT`
@@ -101,7 +109,7 @@ Main variables:
 - `ADMIN_PASSWORD`
 - `DB_SYNC_ON_START`
 
-## Main API endpoints
+## Основные API endpoint'ы
 - `POST /api/auth/login`
 - `GET/POST/PUT/DELETE /api/users`
 - `GET/POST/PUT/DELETE /api/clients`
@@ -117,6 +125,13 @@ Main variables:
 - `GET /api/analytics/daily`
 - `GET /api/analytics/monthly-payments`
 
-## Notes
-- For local production-like use, keep `DB_SYNC_ON_START=false` and run `npm run db:sync` manually.
-- On first successful startup, the project creates the default admin and default payment/delivery methods automatically.
+## Дополнительные bat-файлы
+- `setup.bat` — подготовка проекта к запуску
+- `start.bat` — запуск CRM, если MariaDB уже работает
+- `start-with-db.bat` — запуск MariaDB и CRM одной кнопкой
+- `open-cloudflare-tunnel.bat` — быстрый публичный туннель для показа заказчику
+
+## Важные замечания
+- Для более безопасного локального использования держи `DB_SYNC_ON_START=false` и запускай `npm run db:sync` отдельно.
+- При первом успешном запуске проект автоматически создаёт администратора и базовые способы оплаты и доставки.
+- Для постоянной работы в интернете лучше использовать VPS, домен, Nginx и HTTPS.
